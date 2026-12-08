@@ -73,8 +73,8 @@ export const BANK_RATES: BankRate[] = [
     rateKind: 'range',
     rateNote: { mr: 'Policy Repo Rate शी जोडलेला', en: 'Linked to the Policy Repo Rate' },
     bank: 'HDFC Bank',
-    rateMin: 8.1,
-    rateMax: 13.55,
+    rateMin: 8.6,
+    rateMax: 14.05,
     fee: {
       mr: 'पगारदार/व्यावसायिक: कर्जाच्या 0.50% पर्यंत किंवा ₹4,000 (जे जास्त) + कर. इतर स्वयंरोजगारित: 1.50% पर्यंत किंवा ₹5,000.',
       en: 'Salaried/professionals: up to 0.50% or ₹4,000 (higher) + taxes. Other self-employed: up to 1.50% or ₹5,000.',
@@ -85,7 +85,7 @@ export const BANK_RATES: BankRate[] = [
       en: 'Linked to the Policy Repo Rate (+2.60% to +8.05%). Max loan ₹10 crore; 90% of cost up to ₹30L, 80% for ₹30–75L, 75% above.',
     },
     sourceUrl: 'https://homeloans.hdfc.bank.in/housing-loans/home-loans',
-    verifiedOn: '2026-11-14',
+    verifiedOn: '2026-12-08',
   },
   {
     id: 'icici',

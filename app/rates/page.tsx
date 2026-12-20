@@ -6,6 +6,7 @@ import { useLanguageStore } from '@/store/languageStore';
 import { getTranslation } from '@/lib/i18n';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { fdRates, loanProducts } from '@/lib/data';
+import { loanRangeText } from '@/lib/loanRates';
 import DataSourceBadge from '@/components/shared/DataSourceBadge';
 import FDCalculator from '@/components/calculators/FDCalculator';
 import EMICalculator from '@/components/calculators/EMICalculator';
@@ -105,13 +106,9 @@ export default function RatesPage() {
     .map((type) => {
       const rows = loans.filter((l) => l.loanType === type);
       if (!rows.length) return null;
-      return {
-        type,
-        min: Math.min(...rows.map((r) => r.roiMin)),
-        max: Math.max(...rows.map((r) => r.roiMax)),
-      };
+      return { type, text: loanRangeText(rows, language) };
     })
-    .filter(Boolean) as { type: string; min: number; max: number }[];
+    .filter(Boolean) as { type: string; text: string }[];
 
   return (
     <PageShell titleKey="rates.title" subtitleKey="rates.subtitle">
@@ -150,7 +147,7 @@ export default function RatesPage() {
               <div key={l.type} className="glass-card p-4 text-center">
                 <p className="text-sm text-slate-400 font-deva">{t(loanKey[l.type])}</p>
                 <p className="mt-1 font-display text-lg font-bold text-bk-gold">
-                  {l.min}%–{l.max}%
+                  {l.text}
                 </p>
               </div>
             ))}

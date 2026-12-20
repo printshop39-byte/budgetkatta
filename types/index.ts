@@ -44,8 +44,9 @@ export interface LoanProduct {
   id: string;
   bankName: string;
   loanType: 'home' | 'personal' | 'vehicle' | 'business' | 'education' | 'gold';
-  roiMin: number;
-  roiMax: number;
+  /** null = not confirmed on the lender's official page; "check with bank" is shown. */
+  roiMin: number | null;
+  roiMax: number | null;
   processingFee: string;
   maxTenureMonths: number;
   collateralRequired: boolean;

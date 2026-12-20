@@ -1,7 +1,9 @@
 ﻿'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { loanProducts } from '@/lib/data';
+import { checkedBank, loanRangeText, loanRateText } from '@/lib/loanRates';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { useLanguageStore } from '@/store/languageStore';
 import { getTranslation } from '@/lib/i18n';
@@ -39,8 +41,12 @@ export default function LoansPage() {
 
   const detail = loanDetails[type];
   const rows = loans.filter((l) => l.loanType === type);
-  const rate = rows.length ? `${Math.min(...rows.map((r) => r.roiMin))}% – ${Math.max(...rows.map((r) => r.roiMax))}%` : '—';
-  const fee = rows[0]?.processingFee ?? '—';
+  const mr = language === 'mr';
+  const checked = rows.flatMap((r) => checkedBank(r) ?? []);
+  const rate = rows.length ? loanRangeText(rows, language, ' – ') : '—';
+  const fee = checked.length
+    ? mr ? 'बँकेनुसार; खालील तक्ता पाहा' : 'Varies by bank; see the table below'
+    : rows[0]?.processingFee ?? '—';
   const tenure = rows.length
     ? `${Math.round(Math.max(...rows.map((r) => r.maxTenureMonths)) / 12)} ${language === 'mr' ? 'वर्षे' : 'years'}`
     : '—';
@@ -108,7 +114,8 @@ export default function LoansPage() {
             <Icon name={detail.icon} className="h-6 w-6" />
           </span>
           <h2 className="font-display text-xl font-bold text-slate-200 font-deva">{loanLabel}</h2>
-          <span className="ml-auto"><DataSourceBadge source={source} updatedAt={updatedAt} /></span>
+          {/* Checked rows carry their own source and date below the table */}
+          {!checked.length && <span className="ml-auto"><DataSourceBadge source={source} updatedAt={updatedAt} /></span>}
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -203,12 +210,51 @@ export default function LoansPage() {
                 {rows.map((l) => (
                   <tr key={l.id} className="border-b border-slate-800">
                     <td className="p-3 text-slate-200 font-deva">{l.bankName}</td>
-                    <td className="p-3 font-bold text-bk-gold">{l.roiMin}%–{l.roiMax}%</td>
-                    <td className="p-3 text-slate-400">{l.processingFee}</td>
+                    <td className="p-3 font-bold text-bk-gold">{loanRateText(l, language)}</td>
+                    <td className="p-3 text-slate-400">{checkedBank(l)?.fee?.[language] ?? l.processingFee}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            {checked.length > 0 && (
+              <div className="space-y-1 p-3 text-xs leading-relaxed text-slate-400 font-deva">
+                {checked.map((b) => (
+                  <p key={b.id}>
+                    {b.bank}: {b.rateNote?.[language]}{' '}
+                    {b.rateCheckedOn
+                      ? mr
+                        ? `दर तपासणी: ${b.rateCheckedOn}; शुल्क तपासणी: ${b.verifiedOn}.`
+                        : `Rate checked: ${b.rateCheckedOn}; fees checked: ${b.verifiedOn}.`
+                      : mr
+                        ? `तपासणी: ${b.verifiedOn}.`
+                        : `Checked: ${b.verifiedOn}.`}{' '}
+                    <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                      {mr ? 'अधिकृत स्रोत' : 'Official source'}
+                    </a>
+                  </p>
+                ))}
+                <p>
+                  <Link href="/loans/home-loan#banks" className="underline">
+                    {mr ? 'अटी व इतर बँकांची तुलना पाहा' : 'See the terms and compare other banks'}
+                  </Link>
+                </p>
+              </div>
+            )}
+            {rows.some((r) => r.id === 'hdfc-gold') && (
+              <p className="p-3 text-xs leading-relaxed text-slate-400 font-deva">
+                {mr
+                  ? 'HDFC Bank: गोल्ड लोनचा सध्याचा दर व शुल्क बँकेच्या अधिकृत पानावरून निश्चित करता आले नाही, म्हणून आकडा दाखवलेला नाही.'
+                  : "HDFC Bank: we could not confirm the current gold-loan rate and fee on the bank's official page, so no figure is shown."}{' '}
+                <a
+                  href="https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  {mr ? 'अधिकृत पान' : 'Official page'}
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </div>

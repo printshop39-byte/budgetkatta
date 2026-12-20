@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { fdRates } from '@/lib/data';
+import { bestFdRow, compareTenure, fdRateText, sourceOf, tenureText } from '@/lib/rateSources';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { useLanguageStore } from '@/store/languageStore';
 import { getTranslation } from '@/lib/i18n';
@@ -10,6 +11,7 @@ import { useLeadFormStore } from '@/store/leadFormStore';
 import FDCalculator from '@/components/calculators/FDCalculator';
 import BadgeChip from '@/components/shared/BadgeChip';
 import DataSourceBadge from '@/components/shared/DataSourceBadge';
+import RateSourceNote from '@/components/shared/RateSourceNote';
 import TableSkeleton from '@/components/shared/TableSkeleton';
 import CalculatorDisclaimer from '@/components/shared/CalculatorDisclaimer';
 import DocumentChecklist from '@/components/shared/DocumentChecklist';
@@ -26,8 +28,8 @@ const FD_FAQ: { q: Bi; a: Bi }[] = [
   {
     q: { mr: 'FD वर सध्या किती व्याज मिळते?', en: 'How much interest does an FD pay now?' },
     a: {
-      mr: 'बहुतांश बँकांत साधारण ६% ते ८% दरम्यान, बँक व मुदतीनुसार. वरील तक्त्यात बँकनिहाय ताजे दर पाहा.',
-      en: 'Roughly 6%–8% at most banks, depending on the bank and tenure. See the bank-wise table above for current rates.',
+      mr: 'दर बँक, मुदत व ठेवीच्या रकमेनुसार बदलतो. वरील तक्त्यात बँकनिहाय दर व त्याखाली स्रोत आणि तपासणीची तारीख पाहा.',
+      en: 'It depends on the bank, tenure and deposit amount. See the bank-wise rates in the table above, with their sources and check dates below it.',
     },
   },
   {
@@ -90,7 +92,7 @@ export default function FDPage() {
       const match = bank.rates.find((r) => r.tenureMonths === Number(tenure));
       if (match) return match;
     }
-    return bank.rates.reduce((a, b) => (b.regularRate > a.regularRate ? b : a));
+    return bestFdRow(bank);
   }
 
   return (
@@ -121,7 +123,8 @@ export default function FDPage() {
                 </button>
               ))}
             </div>
-            <DataSourceBadge source={source} updatedAt={updatedAt} />
+            {/* Checked rows carry their own source and date below the table */}
+            {!banks.every((b) => sourceOf(b.id)) && <DataSourceBadge source={source} updatedAt={updatedAt} />}
           </div>
 
           {/* Tenure chips */}
@@ -159,6 +162,9 @@ export default function FDPage() {
                 <tbody>
                   {filtered.map((bank) => {
                     const row = pickRate(bank);
+                    const tenureLabel = row ? tenureText(row.tenureLabel, language) : '—';
+                    const regular = fdRateText(row?.regularRate, language);
+                    const senior = fdRateText(row?.seniorRate, language);
                     const inCompare = items.some((i) => i.id === bank.id);
                     return (
                       <tr key={bank.id} className="border-b border-slate-800">
@@ -170,9 +176,9 @@ export default function FDPage() {
                             </BadgeChip>
                           </div>
                         </td>
-                        <td className="p-4 text-slate-400">{row.tenureLabel}</td>
-                        <td className="p-4 font-bold text-bk-gold">{row.regularRate}%</td>
-                        <td className="p-4 font-bold text-bk-success">{row.seniorRate}%</td>
+                        <td className="p-4 text-slate-400 font-deva">{tenureLabel}</td>
+                        <td className="p-4 font-bold text-bk-gold">{regular}</td>
+                        <td className={`p-4 ${typeof row?.seniorRate === 'number' ? 'font-bold text-bk-success' : 'text-slate-400 font-deva'}`}>{senior}</td>
                         <td className="p-4">
                           <Link href="/documents" className="inline-flex items-center gap-1 text-xs text-bk-gold/80 hover:text-bk-gold" aria-label={t('fd.col_docs')}>
                             <FileText className="h-3.5 w-3.5" /> {t('btn.learn_more')}
@@ -185,7 +191,7 @@ export default function FDPage() {
                               addItem('FD', {
                                 id: bank.id,
                                 name: bank.bankName,
-                                data: [bank.bankName, row.tenureLabel, `${row.regularRate}%`, `${row.seniorRate}%`],
+                                data: [bank.bankName, row ? compareTenure(row.tenureLabel, language) : '—', regular, senior],
                               })
                             }
                             className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-800 px-3 py-1 text-xs text-slate-400 transition-colors hover:border-bk-gold/40 hover:text-bk-gold disabled:opacity-40 font-deva"
@@ -200,6 +206,7 @@ export default function FDPage() {
               </table>
             </div>
           )}
+          <RateSourceNote rows={filtered} className="mt-3" />
         </div>
 
         <div className="lg:col-span-1">
@@ -261,7 +268,7 @@ export default function FDPage() {
             </thead>
             <tbody>
               {[
-                { a: { mr: 'परतावा', en: 'Returns' }, fd: { mr: 'निश्चित ~6–8%', en: 'Fixed ~6–8%' }, sip: { mr: 'बाजाराशी निगडित ~10–12%*', en: 'Market-linked ~10–12%*' } },
+                { a: { mr: 'परतावा', en: 'Returns' }, fd: { mr: 'निश्चित; दर बँक व मुदतीनुसार', en: 'Fixed; varies by bank and tenure' }, sip: { mr: 'बाजाराशी निगडित ~10–12%*', en: 'Market-linked ~10–12%*' } },
                 { a: { mr: 'जोखीम', en: 'Risk' }, fd: { mr: 'कमी', en: 'Low' }, sip: { mr: 'जास्त (दीर्घकाळात कमी)', en: 'Higher (lower over long term)' } },
                 { a: { mr: 'Liquidity', en: 'Liquidity' }, fd: { mr: 'मुदतपूर्व मोडल्यास दंड', en: 'Penalty on premature exit' }, sip: { mr: 'कधीही (ELSS वगळता)', en: 'Anytime (except ELSS)' } },
                 { a: { mr: 'कर', en: 'Tax' }, fd: { mr: 'slab नुसार', en: 'As per slab' }, sip: { mr: 'LTCG 12.5% (>₹1.25L)', en: 'LTCG 12.5% (>₹1.25L)' } },

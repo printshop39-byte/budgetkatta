@@ -7,7 +7,9 @@ import { getTranslation } from '@/lib/i18n';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { fdRates, loanProducts } from '@/lib/data';
 import { loanRangeText } from '@/lib/loanRates';
+import { bestFdRow, fdRateText, rateCondition, sourceOf, tenureText } from '@/lib/rateSources';
 import DataSourceBadge from '@/components/shared/DataSourceBadge';
+import RateSourceNote from '@/components/shared/RateSourceNote';
 import FDCalculator from '@/components/calculators/FDCalculator';
 import EMICalculator from '@/components/calculators/EMICalculator';
 import SIPCalculator from '@/components/calculators/SIPCalculator';
@@ -95,10 +97,10 @@ export default function RatesPage() {
   const { data: fds, source, updatedAt } = useRemoteData<FDRate>('/api/fd', fdRates);
   const { data: loans } = useRemoteData<LoanProduct>('/api/loans', loanProducts);
 
-  // Top FD rate per bank, highest first.
-  const fdTop = [...fds]
-    .map((b) => ({ bank: b.bankName, rate: Math.max(...b.rates.map((r) => r.regularRate)) }))
-    .sort((a, b) => b.rate - a.rate)
+  // Top FD rate per bank, highest first; a bank without a rate comes last.
+  const fdTop = fds
+    .map((b) => ({ bank: b.bankName, best: bestFdRow(b) }))
+    .sort((a, b) => (b.best?.regularRate ?? -1) - (a.best?.regularRate ?? -1))
     .slice(0, 6);
 
   // Loan ROI range per type.
@@ -106,9 +108,9 @@ export default function RatesPage() {
     .map((type) => {
       const rows = loans.filter((l) => l.loanType === type);
       if (!rows.length) return null;
-      return { type, text: loanRangeText(rows, language) };
+      return { type, text: loanRangeText(rows, language), condition: rateCondition(rows, language) };
     })
-    .filter(Boolean) as { type: string; text: string }[];
+    .filter(Boolean) as { type: string; text: string; condition?: string }[];
 
   return (
     <PageShell titleKey="rates.title" subtitleKey="rates.subtitle">
@@ -117,13 +119,15 @@ export default function RatesPage() {
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-xl font-bold text-slate-200">{t('rates.fd_title')}</h2>
-            <DataSourceBadge source={source} updatedAt={updatedAt} />
+            {/* Checked rows carry their own source and date below the table */}
+            {!fds.every((b) => sourceOf(b.id)) && <DataSourceBadge source={source} updatedAt={updatedAt} />}
           </div>
           <div className="overflow-x-auto glass-card p-0">
             <table className="w-full min-w-[360px] text-sm">
               <thead>
                 <tr className="border-b border-slate-800 text-left text-slate-400">
                   <th className="p-3 font-medium">{t('fd.col_bank')}</th>
+                  <th className="p-3 font-medium">{t('fd.col_tenure')}</th>
                   <th className="p-3 font-medium">{t('fd.col_regular')}</th>
                 </tr>
               </thead>
@@ -131,12 +135,14 @@ export default function RatesPage() {
                 {fdTop.map((r) => (
                   <tr key={r.bank} className="border-b border-slate-800">
                     <td className="p-3 text-slate-200 font-deva">{r.bank}</td>
-                    <td className="p-3 font-bold text-bk-gold">{r.rate}%</td>
+                    <td className="p-3 text-slate-400 font-deva">{r.best ? tenureText(r.best.tenureLabel, language) : '—'}</td>
+                    <td className="p-3 font-bold text-bk-gold">{fdRateText(r.best?.regularRate, language)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <RateSourceNote rows={fds} className="mt-3" />
         </section>
 
         {/* Loan ranges */}
@@ -149,9 +155,11 @@ export default function RatesPage() {
                 <p className="mt-1 font-display text-lg font-bold text-bk-gold">
                   {l.text}
                 </p>
+                {l.condition && <p className="mt-1 text-xs text-slate-400 font-deva">{l.condition}</p>}
               </div>
             ))}
           </div>
+          <RateSourceNote rows={loans} className="mt-3" />
         </section>
 
         {/* Market information */}

@@ -8,7 +8,7 @@
 // real referral links (see .env.example).
 import type { Lender } from '@/components/schemes/LenderComparison';
 
-export const WOMEN_LENDERS_UPDATED = '26 June 2026';
+export const WOMEN_LENDERS_UPDATED = '20 December 2026';
 
 // Single aggregator referral link (Paisabazaar / BankBazaar business loan)
 // covering many lenders under one URL. Powers the "compare all" CTA.
@@ -19,8 +19,8 @@ export const womenLenders: Lender[] = [
     id: 'bajaj',
     name: 'Bajaj Finserv',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_BAJAJ || WOMEN_AGGREGATOR_LINK || 'https://www.bajajfinserv.in/business-loan',
-    rate: { mr: '~14% – 26%*', en: '~14% – 26%*' },
-    maxAmount: { mr: '₹80 लाखांपर्यंत*', en: 'Up to ₹80 lakh*' },
+    rate: { mr: '12% – 23.50%*', en: '12% – 23.50%*' },
+    maxAmount: { mr: '₹2 कोटींपर्यंत*', en: 'Up to ₹2 crore*' },
     collateral: { mr: 'विनातारण', en: 'Collateral-free' },
     highlight: { mr: 'जलद मंजुरी', en: 'Fast approval' },
   },
@@ -28,8 +28,8 @@ export const womenLenders: Lender[] = [
     id: 'tatacap',
     name: 'Tata Capital',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_TATACAP || WOMEN_AGGREGATOR_LINK || 'https://www.tatacapital.com/business-loan.html',
-    rate: { mr: '~12% – 25%*', en: '~12% – 25%*' },
-    maxAmount: { mr: '₹75 लाखांपर्यंत*', en: 'Up to ₹75 lakh*' },
+    rate: { mr: '12% पासून*', en: 'From 12%*' },
+    maxAmount: { mr: 'संस्थेकडे तपासा', en: 'Check with lender' },
     collateral: { mr: 'विनातारण', en: 'Collateral-free' },
     highlight: { mr: 'लवचिक मुदत', en: 'Flexible tenure' },
   },
@@ -37,8 +37,8 @@ export const womenLenders: Lender[] = [
     id: 'lendingkart',
     name: 'Lendingkart',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_LENDINGKART || WOMEN_AGGREGATOR_LINK || 'https://www.lendingkart.com',
-    rate: { mr: 'दरमहा ~1.5% पासून*', en: 'From ~1.5%/month*' },
-    maxAmount: { mr: '₹2 कोटींपर्यंत*', en: 'Up to ₹2 crore*' },
+    rate: { mr: '13.5% – 35%*', en: '13.5% – 35%*' },
+    maxAmount: { mr: '₹50 लाखांपर्यंत*', en: 'Up to ₹50 lakh*' },
     collateral: { mr: 'विनातारण', en: 'Collateral-free' },
     highlight: { mr: 'MSME साठी जलद', en: 'Fast for MSMEs' },
   },

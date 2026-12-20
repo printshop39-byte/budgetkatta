@@ -2,7 +2,8 @@
 //
 // DATA RULE (same as lib/bankRates.ts): a figure is shown only when the lender's own
 // page states it. Entries are keyed by the row id in lib/data.ts. Database rows have
-// other ids, so they get no note. Home-loan rows take theirs from lib/bankRates.ts.
+// other ids, so they get no note. Home-loan rows take theirs from lib/bankRates.ts, and
+// the lender comparison tables have their own list, LENDER_SOURCES.
 import type { Bi } from '@/lib/homeFinanceContent';
 import type { FDRate, FDRateRow } from '@/types';
 
@@ -115,11 +116,95 @@ export const RATE_SOURCES: Record<string, RateSource> = {
   },
 };
 
-/** Source of a row of lib/data.ts, or undefined for a database row. */
+/** Lenders in the comparison tables (lib/eduLenders.ts, personalLoanLenders.ts, womenLenders.ts). */
+export const LENDER_SOURCES: Record<string, RateSource> = {
+  credila: {
+    note: {
+      mr: 'कंपनीच्या दोन पानांवर सुरुवातीचा दर वेगवेगळा आहे (9.5% व 9.95%), म्हणून आकडा दाखवलेला नाही.',
+      en: "two of the lender's own pages give different starting rates (9.5% and 9.95%), so no figure is shown.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.credila.com/education-loan-interest-rates-charges',
+  },
+  avanse: {
+    note: {
+      mr: 'भारतातील शिक्षणासाठी 10%, परदेशासाठी 10.25%, विनातारण कर्जासाठी 11% पासून. रक्कम कंपनीच्या Education Loan पानावरून. कमाल दर व लागू तारीख नमूद नाही.',
+      en: "from 10% for study in India, 10.25% for study abroad and 11% for unsecured loans. The amount is from the lender's Education Loan page. No upper rate or effective date is stated.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.avanse.com/education-loan/interest-rate',
+  },
+  incred: {
+    note: {
+      mr: 'फक्त सुरुवातीचा दर; रक्कम परदेशी शिक्षणाच्या कर्जासाठी. कंपनीच्या Rate of Interest पानावर 10.5% – 18% आहे (1 डिसेंबर 2024 पासूनच्या नवीन मंजुरीसाठी).',
+      en: "starting rate only; the amount is for study-abroad loans. The lender's Rate of Interest page gives 10.5% – 18% (for new sanctions since 1 December 2024).",
+    },
+    checkedOn: CHECKED,
+    url: 'https://incred.com/education-loan/',
+  },
+  'sbi-edu': {
+    note: {
+      mr: 'तपासणीवेळी बँकेचे दर-पान उघडले नाही, म्हणून दर, रक्कम व तारण दाखवलेले नाही.',
+      en: "the bank's rate page did not open when we checked, so no figure is shown.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme',
+  },
+  'bajaj-pl': {
+    note: {
+      mr: 'डिसेंबर 2026 पासून लागू. पानावरील शुल्क-तक्त्यात कमाल दर 31% आहे, दुसऱ्या तक्त्यात 30.5%.',
+      en: "effective December 2026. The highest rate is 31% in the page's fee table and 30.5% in another table.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.bajajfinserv.in/personal-loan-processing-fees-and-interest-rates',
+  },
+  'tatacap-pl': {
+    note: {
+      mr: 'दर तुमच्या पात्रतेनुसार ठरतो. पानावर लागू तारीख नमूद नाही.',
+      en: 'the rate depends on your eligibility. The page states no effective date.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.tatacapital.com/personal-loan/rates-and-charges.html',
+  },
+  'moneyview-pl': {
+    note: {
+      mr: 'फक्त सुरुवातीचा दर (दरमहा 1.16%); कर्ज भागीदार संस्थांकडून मिळते. पानावर कमाल दर व लागू तारीख नमूद नाही.',
+      en: 'starting rate only (1.16% a month); loans come from its lending partners. The page states no upper rate or effective date.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://moneyview.in/personal-loan',
+  },
+  bajaj: {
+    note: {
+      mr: 'सरकारी हमीच्या ECLGS कर्जाचे दर वेगळे आहेत. पानावर लागू तारीख नमूद नाही.',
+      en: 'rates for government-guaranteed ECLGS loans are different. The page states no effective date.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.bajajfinserv.in/business-loan',
+  },
+  tatacap: {
+    note: {
+      mr: 'फक्त सुरुवातीचा दर; कमाल दर व कमाल रक्कम कंपनीच्या पानांवर वेगवेगळी आहे. लागू तारीख नमूद नाही.',
+      en: "starting rate only; the lender's pages give different upper rates and maximum amounts. No effective date is stated.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.tatacapital.com/business-loan/rates-and-charges.html',
+  },
+  lendingkart: {
+    note: {
+      mr: 'विनातारण व्यवसाय कर्जाचा वार्षिक दर. रक्कम कंपनीच्या Business Loan पानावरून. लागू तारीख नमूद नाही.',
+      en: "yearly rate for unsecured business loans. The amount is from the lender's Business Loan page. No effective date is stated.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.lendingkart.com/legal-compliance/schedule-of-charges',
+  },
+};
+
+/** Source of a row of lib/data.ts or of a lender table, or undefined for a database row. */
 export function sourceOf(id: string): RateSource | undefined {
   const home = BANK_RATES.find((b) => `${b.id}-home` === id);
   if (home?.rateNote) return { note: home.rateNote, checkedOn: home.rateCheckedOn ?? home.verifiedOn, url: home.sourceUrl };
-  return RATE_SOURCES[id];
+  return RATE_SOURCES[id] ?? LENDER_SOURCES[id];
 }
 
 /** The condition to print right next to the rate of these rows, if any. */

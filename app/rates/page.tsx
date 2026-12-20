@@ -176,9 +176,14 @@ export default function RatesPage() {
                 </p>
               </div>
               <div className="shrink-0 text-right">
-                <span className="font-display text-4xl font-extrabold text-bk-gold">6.50%</span>
+                <span className="font-display text-4xl font-extrabold text-bk-gold">6.00%</span>
                 <p className="mt-1 text-[11px] text-slate-500 font-deva">
-                  {language === 'mr' ? 'स्रोत: RBI · आढावा २६ जून २०२६' : 'Source: RBI · reviewed 26 June 2026'}
+                  {language === 'mr'
+                    ? '४ डिसेंबर २०२६ पासून लागू · तपासणी २० डिसेंबर २०२६ · '
+                    : 'Effective 4 December 2026 · checked 20 December 2026 · '}
+                  <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0" target="_blank" rel="noopener noreferrer" className="text-slate-400 underline">
+                    {language === 'mr' ? 'स्रोत: RBI' : 'Source: RBI'}
+                  </a>
                 </p>
               </div>
             </div>

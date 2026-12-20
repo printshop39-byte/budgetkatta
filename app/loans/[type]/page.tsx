@@ -11,6 +11,7 @@ import HomeLoanDocs from '@/components/loans/HomeLoanDocs';
 import QuickEstimator from '@/components/loans/QuickEstimator';
 import NextSteps from '@/components/loans/NextSteps';
 import DocumentChecklist from '@/components/shared/DocumentChecklist';
+import LangText from '@/components/shared/LangText';
 
 // Local-SEO content pages per loan type, e.g. /loans/home-loan. Each gives a
 // short bilingual overview plus the document checklist for that loan, with a
@@ -140,19 +141,19 @@ export default function LoanTypePage({ params }: { params: { type: string } }) {
     <div className="mx-auto max-w-4xl px-4 py-12">
       <nav className="mb-4 text-sm text-slate-400 font-deva">
         <Link href="/loans" className="hover:text-amber-300">
-          कर्ज
+          <LangText mr="कर्ज" en="Loans" />
         </Link>{' '}
-        / <span className="text-slate-300">{loan.title.mr}</span>
+        / <span className="text-slate-300"><LangText {...loan.title} /></span>
       </nav>
 
       <header className="mb-8">
-        <h1 className="font-display text-3xl font-extrabold text-slate-100 font-deva md:text-4xl">{loan.title.mr}</h1>
-        <p className="mt-3 text-slate-300 font-deva">{loan.intro.mr}</p>
+        <h1 className="font-display text-3xl font-extrabold text-slate-100 font-deva md:text-4xl"><LangText {...loan.title} /></h1>
+        <p className="mt-3 text-slate-300 font-deva"><LangText {...loan.intro} /></p>
         <ul className="mt-4 space-y-2">
           {loan.points.map((p) => (
             <li key={p.en} className="flex items-start gap-2 text-sm text-slate-400 font-deva">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-              {p.mr}
+              <LangText {...p} />
             </li>
           ))}
         </ul>
@@ -161,7 +162,7 @@ export default function LoanTypePage({ params }: { params: { type: string } }) {
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-500 font-deva"
         >
           <Calculator className="h-4 w-4" />
-          EMI कॅल्क्युलेटर वापरा
+          <LangText mr="EMI कॅल्क्युलेटर वापरा" en="Use the EMI calculator" />
         </Link>
       </header>
 
@@ -181,7 +182,7 @@ export default function LoanTypePage({ params }: { params: { type: string } }) {
         <section className="mt-10">
           <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold text-slate-100 font-deva">
             <FileText className="h-5 w-5 text-amber-400" />
-            आवश्यक कागदपत्रे | Required Documents
+            <LangText mr="आवश्यक कागदपत्रे | Required Documents" en="Required Documents" />
           </h2>
           <DocumentChecklist documents={documents} />
         </section>
@@ -190,7 +191,10 @@ export default function LoanTypePage({ params }: { params: { type: string } }) {
       {params.type === 'home-loan' && <NextSteps />}
 
       <p className="mt-10 text-xs leading-relaxed text-slate-500 font-deva">
-        टीप: माहिती RBI/बँकांच्या उपलब्ध डेटावर आधारित आहे. अंतिम पात्रता व कागदपत्रे बँकेनुसार बदलू शकतात — अर्जापूर्वी बँकेशी खात्री करा.
+        <LangText
+          mr="टीप: माहिती RBI/बँकांच्या उपलब्ध डेटावर आधारित आहे. अंतिम पात्रता व कागदपत्रे बँकेनुसार बदलू शकतात — अर्जापूर्वी बँकेशी खात्री करा."
+          en="Note: Based on available RBI and bank data. Final eligibility and documents vary by bank — confirm with the bank before you apply."
+        />
       </p>
     </div>
   );

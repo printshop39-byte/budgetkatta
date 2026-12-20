@@ -3,6 +3,14 @@
 
 import type { FDRate, LoanProduct, SIPFund, InsurancePlan } from '@/types';
 
+import { BANK_RATES } from './bankRates';
+
+/** Home-loan rate and fee as checked on the bank's page, so /loans and /loans/home-loan cannot differ. */
+const checkedHome = (id: string) => {
+  const b = BANK_RATES.find((x) => x.id === id)!;
+  return { roiMin: b.rateMin, roiMax: b.rateMax, processingFee: b.fee!.en };
+};
+
 export const fdRates: FDRate[] = [
   {
     id: 'sbi',
@@ -61,9 +69,7 @@ export const loanProducts: LoanProduct[] = [
     id: 'sbi-home',
     bankName: 'State Bank of India',
     loanType: 'home',
-    roiMin: 8.5,
-    roiMax: 9.65,
-    processingFee: '0.35% (max ₹10,000)',
+    ...checkedHome('sbi'),
     maxTenureMonths: 360,
     collateralRequired: true,
     maxAmount: 50000000,
@@ -73,9 +79,7 @@ export const loanProducts: LoanProduct[] = [
     id: 'hdfc-home',
     bankName: 'HDFC Bank',
     loanType: 'home',
-    roiMin: 8.6,
-    roiMax: 9.8,
-    processingFee: 'Up to 0.5%',
+    ...checkedHome('hdfc'),
     maxTenureMonths: 360,
     collateralRequired: true,
     maxAmount: 100000000,
@@ -133,9 +137,9 @@ export const loanProducts: LoanProduct[] = [
     id: 'hdfc-gold',
     bankName: 'HDFC Bank',
     loanType: 'gold',
-    roiMin: 8.5,
-    roiMax: 16.0,
-    processingFee: 'Up to 1%',
+    roiMin: null,
+    roiMax: null,
+    processingFee: '—',
     maxTenureMonths: 24,
     collateralRequired: true,
     maxAmount: 4000000,

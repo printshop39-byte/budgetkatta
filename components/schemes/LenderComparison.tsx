@@ -7,6 +7,7 @@
 // component just displays whatever it's given.
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import RateSourceNote from '@/components/shared/RateSourceNote';
 import { useLanguageStore } from '@/store/languageStore';
 import { isLiveLink } from '@/lib/affiliate';
 import type { Bi } from '@/types';
@@ -153,6 +154,7 @@ export default function LenderComparison({
           : '* Figures are indicative and change often — verify on the official site before applying. Some "Apply" links may be affiliate links; BudgetKatta may earn a commission (at no extra cost to you).'}{' '}
         {mr ? 'शेवटचा आढावा' : 'Last reviewed'}: {updated}
       </p>
+      <RateSourceNote rows={lenders.map((l) => ({ id: l.id, bankName: l.name }))} className="mt-3" />
     </section>
   );
 }

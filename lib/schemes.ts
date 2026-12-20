@@ -139,8 +139,8 @@ export const womenHomeLoanPerks: Perk[] = [
     icon: 'down',
     title: { mr: 'कमी व्याजदर', en: 'Lower interest rate' },
     detail: {
-      mr: 'SBI, HDFC सारख्या बँका महिला अर्जदार/सह-अर्जदाराला साधारण 0.05% कमी व्याजदर देतात.',
-      en: 'Banks like SBI and HDFC typically offer about 0.05% lower interest to a woman applicant/co-applicant.',
+      mr: 'काही बँका महिला अर्जदार/सह-अर्जदाराला व्याजदरात सवलत देऊ शकतात. SBI व HDFC Bank मधील सध्याच्या सवलतीसाठी व दरासाठी बँकेशी संपर्क साधा.',
+      en: 'Some banks may offer a lower rate to a woman applicant/co-applicant. For the current concession and rate at SBI and HDFC Bank, check with the bank.',
     },
   },
   {

@@ -8,11 +8,14 @@
 // commission.
 //
 // ⚠️ Interest-rate / amount figures are INDICATIVE and change frequently. They
-// are shown with a trailing '*' and the "verify on official site" note. Update
-// EDU_LENDERS_UPDATED whenever you re-check them.
+// are shown with a trailing '*' and the "verify on official site" note. Show only
+// what the lender's own page states; its source, conditions and check date are in
+// LENDER_SOURCES (lib/rateSources.ts). Update both and EDU_LENDERS_UPDATED together.
 import type { Bi } from '@/types';
 
-export const EDU_LENDERS_UPDATED = '26 June 2026';
+import { RATE_ASK } from './bankRates';
+
+export const EDU_LENDERS_UPDATED = '20 December 2026';
 
 // Single aggregator affiliate link (e.g. Paisabazaar / BankBazaar) that covers
 // SBI + many private lenders under ONE referral URL. When set, it powers the
@@ -33,9 +36,9 @@ export interface EduLender {
 export const eduLenders: EduLender[] = [
   {
     id: 'credila',
-    name: 'HDFC Credila',
+    name: 'Credila',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_CREDILA || EDU_AGGREGATOR_LINK || 'https://www.credila.com',
-    rate: { mr: '~10.5% – 12.5%*', en: '~10.5% – 12.5%*' },
+    rate: RATE_ASK,
     maxAmount: { mr: 'गरजेनुसार (no cap)*', en: 'Need-based (no cap)*' },
     collateral: { mr: 'मोठ्या रकमेसाठी आवश्यक', en: 'For larger amounts' },
     highlight: { mr: 'परदेशी शिक्षणासाठी विशेषज्ञ', en: 'Specialist for abroad study' },
@@ -44,8 +47,8 @@ export const eduLenders: EduLender[] = [
     id: 'avanse',
     name: 'Avanse',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_AVANSE || EDU_AGGREGATOR_LINK || 'https://www.avanse.com',
-    rate: { mr: '~11% – 14%*', en: '~11% – 14%*' },
-    maxAmount: { mr: '₹75 लाखांपर्यंत*', en: 'Up to ₹75 lakh*' },
+    rate: { mr: '10% पासून*', en: 'From 10%*' },
+    maxAmount: { mr: '₹2 कोटींपर्यंत*', en: 'Up to ₹2 crore*' },
     collateral: { mr: 'रकमेनुसार', en: 'Amount-dependent' },
     highlight: { mr: 'जलद प्रोसेसिंग', en: 'Fast processing' },
   },
@@ -53,8 +56,8 @@ export const eduLenders: EduLender[] = [
     id: 'incred',
     name: 'InCred',
     href: process.env.NEXT_PUBLIC_AFF_LENDER_INCRED || EDU_AGGREGATOR_LINK || 'https://www.incred.com',
-    rate: { mr: '~11% – 14%*', en: '~11% – 14%*' },
-    maxAmount: { mr: '₹60 लाखांपर्यंत*', en: 'Up to ₹60 lakh*' },
+    rate: { mr: '10.50% पासून*', en: 'From 10.50%*' },
+    maxAmount: { mr: 'विनातारण ₹1.5 कोटींपर्यंत*', en: 'Collateral-free up to ₹1.5 crore*' },
     collateral: { mr: 'विनातारण पर्याय', en: 'Collateral-free option' },
     highlight: { mr: 'लवचिक परतफेड', en: 'Flexible repayment' },
   },
@@ -65,9 +68,9 @@ export const eduLenders: EduLender[] = [
       process.env.NEXT_PUBLIC_AFF_LENDER_SBI_EDU ||
       EDU_AGGREGATOR_LINK ||
       'https://sbi.co.in/web/personal-banking/loans/education-loans',
-    rate: { mr: '~10.15%*', en: '~10.15%*' },
-    maxAmount: { mr: '₹1.5 कोटींपर्यंत*', en: 'Up to ₹1.5 crore*' },
-    collateral: { mr: 'आवश्यक', en: 'Required' },
-    highlight: { mr: 'सरकारी बँक, कमी दर', en: 'PSU bank, low rate' },
+    rate: RATE_ASK,
+    maxAmount: { mr: 'बँकेशी संपर्क साधा', en: 'Check with bank' },
+    collateral: { mr: 'बँकेशी संपर्क साधा', en: 'Check with bank' },
+    highlight: { mr: 'सरकारी बँक', en: 'PSU bank' },
   },
 ];

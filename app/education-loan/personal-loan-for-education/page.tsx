@@ -86,8 +86,8 @@ export default function PersonalLoanForEducationPage() {
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <p className="text-xs leading-relaxed text-slate-300 font-deva">
             {mr
-              ? 'लक्षात ठेवा: personal loan चा व्याजदर education loan पेक्षा जास्त असतो आणि 80E करसवलत मिळत नाही. शक्य असल्यास आधी education loan तपासा.'
-              : 'Note: a personal loan costs more than an education loan and gets no 80E tax benefit. If possible, check an education loan first.'}
+              ? 'लक्षात ठेवा: personal loan चा व्याजदर education loan पेक्षा जास्त असतो आणि कलम 129 (जुने 80E) ची करसवलत मिळेलच असे नाही — ती कर्जाचा उद्देश व lender यावर अवलंबून असते आणि फक्त जुन्या tax regime मध्ये मिळते. शक्य असल्यास आधी education loan तपासा.'
+              : 'Note: a personal loan costs more than an education loan, and you may not get the section 129 (old 80E) tax benefit — it depends on the loan’s purpose and the lender, and applies only in the old tax regime. If possible, check an education loan first.'}
           </p>
         </div>
       </section>

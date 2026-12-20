@@ -13,7 +13,7 @@ import SchemeFinder from '@/components/schemes/SchemeFinder';
 import MoratoriumCalculator from '@/components/calculators/MoratoriumCalculator';
 import LenderComparison from '@/components/schemes/LenderComparison';
 import EducationLoanFinder from '@/components/lead/EducationLoanFinder';
-import { eduLenders, EDU_LENDERS_UPDATED, EDU_AGGREGATOR_LINK } from '@/lib/eduLenders';
+import { eduLenders, EDU_LENDERS_UPDATED, EDU_AGGREGATOR_LINK, EDU_TAX_NOTE } from '@/lib/eduLenders';
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -46,8 +46,8 @@ export default function StudentLoansPage() {
         </div>
         <p className="mt-3 max-w-2xl text-slate-300 font-deva">
           {mr
-            ? 'PM विद्यालक्ष्मी, परदेशी शिक्षण कर्ज, scholarship व 80E करसवलत — आणि भारतात कुठेच नसलेला Moratorium EMI calculator.'
-            : 'PM Vidyalaxmi, abroad education loans, scholarships and 80E tax benefit — plus a moratorium-aware EMI calculator you won’t find elsewhere in Marathi.'}
+            ? 'PM विद्यालक्ष्मी, परदेशी शिक्षण कर्ज, scholarship व कलम 129 (जुने 80E) करसवलत — आणि भारतात कुठेच नसलेला Moratorium EMI calculator.'
+            : 'PM Vidyalaxmi, abroad education loans, scholarships and the section 129 (old 80E) tax benefit — plus a moratorium-aware EMI calculator you won’t find elsewhere in Marathi.'}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <button
@@ -104,7 +104,7 @@ export default function StudentLoansPage() {
             </tbody>
           </table>
         </div>
-        {/* 80E + benefits */}
+        {/* Section 129 (old 80E) + benefits */}
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {studentPerks.map((p) => (
             <div key={p.title.en} className="glass-card glass-card-gold flex flex-col gap-2 p-5">
@@ -127,6 +127,7 @@ export default function StudentLoansPage() {
           }}
           updated={EDU_LENDERS_UPDATED}
         />
+        <p className="mt-3 text-xs leading-relaxed text-slate-400 font-deva">{EDU_TAX_NOTE[lang]}</p>
       </section>
 
       {/* Moratorium calculator — the unique angle */}

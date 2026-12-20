@@ -87,7 +87,7 @@ export const loanDetails: Record<LoanType, LoanDetail> = {
     who: { mr: 'उच्च शिक्षणासाठी निधी हवा असणाऱ्या विद्यार्थ्यांसाठी.', en: 'For students who need funding for higher education.' },
     mistakes: [
       { mr: 'मोरॅटोरियम कालावधी न समजणे.', en: 'Not understanding the moratorium period.' },
-      { mr: 'कर सवलत (80E) दुर्लक्षित करणे.', en: 'Ignoring the tax benefit available under 80E.' },
+      { mr: 'कलम 129 (जुने 80E) ची कर सवलत दुर्लक्षित करणे (फक्त जुन्या tax regime मध्ये).', en: 'Ignoring the tax benefit under section 129 (old 80E), available only in the old tax regime.' },
     ],
   },
   gold: {

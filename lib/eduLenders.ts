@@ -23,6 +23,15 @@ export const EDU_LENDERS_UPDATED = '20 December 2026';
 // have its own direct affiliate link. Recommended first step for a new site.
 export const EDU_AGGREGATOR_LINK = process.env.NEXT_PUBLIC_AFF_EDU_AGGREGATOR || '';
 
+// Which of these lenders' loans count for the education-loan interest deduction. Banks
+// qualify under the Act; other lenders only if the government has notified them.
+// Credila: Notification 79/2010, S.O. 2564(E), 13 October 2010, kept in force by section
+// 536(2)(j). Avanse: its filing of 31 July 2024 says it is not notified. InCred: none found.
+export const EDU_TAX_NOTE: Bi = {
+  mr: 'कलम 129 (पूर्वीचे कलम 80E) अंतर्गत करसवलत: SBI ही बँक आहे आणि Credila ही केंद्र सरकारने अधिसूचित केलेली वित्तीय संस्था आहे (अधिसूचना क्र. 79/2010), त्यामुळे त्यांच्या शिक्षण कर्जाच्या व्याजावर ही सवलत मिळू शकते. Avanse आणि InCred यांच्यासाठी अशी अधिसूचना आम्हाला आढळली नाही. कर्ज घेण्यापूर्वी संबंधित कर्जदात्याकडून अधिसूचना क्रमांक व पात्रतेची लेखी पुष्टी घ्यावी. सवलत तुमच्या वैयक्तिक पात्रतेवर आणि जुनी करप्रणाली निवडण्यावरही अवलंबून आहे; ही नोंद सवलतीची हमी नाही. तपासणी दिनांक: 20 डिसेंबर 2026.',
+  en: 'Section 129 (formerly section 80E) tax benefit: SBI is a bank and Credila is a financial institution notified by the Central Government (Notification No. 79/2010), so interest on their education loans may qualify. We found no such notification for Avanse or InCred. Before you borrow, get the notification number and written confirmation of eligibility from the lender. The benefit also depends on your own eligibility and on choosing the old tax regime; this note is not a guarantee. Checked: 20 December 2026.',
+};
+
 export interface EduLender {
   id: string;
   name: string;

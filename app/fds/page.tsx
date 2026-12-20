@@ -56,8 +56,8 @@ const FD_FAQ: { q: Bi; a: Bi }[] = [
   {
     q: { mr: 'Tax-saving FD म्हणजे काय?', en: 'What is a tax-saving FD?' },
     a: {
-      mr: '५ वर्षांची विशेष FD जिच्यात ₹1.5 लाखांपर्यंत 80C वजावट मिळते. परंतु ५ वर्षांपूर्वी पैसे काढता येत नाहीत.',
-      en: 'A special 5-year FD that gives an 80C deduction up to ₹1.5 lakh, but the money is locked in for 5 years.',
+      mr: '५ वर्षांची विशेष FD जिच्यात कलम 123 (जुने 80C) अंतर्गत वजावट मिळते — PF, LIC इत्यादींसह एकूण ₹1.5 लाखांपर्यंत, आणि फक्त जुन्या tax regime मध्ये. परंतु ५ वर्षांपूर्वी पैसे काढता येत नाहीत.',
+      en: 'A special 5-year FD that gives a deduction under section 123 (old 80C) — up to ₹1.5 lakh in total, counted together with PF, LIC and similar savings, and only in the old tax regime. The money is locked in for 5 years.',
     },
   },
 ];
@@ -240,8 +240,8 @@ export default function FDPage() {
               en: 'If your income is below the taxable limit and you meet the conditions, submit Form 121 (earlier Form 15G / 15H) to avoid TDS.',
             },
             {
-              mr: '5-वर्षांच्या Tax-saving FD मध्ये ₹1.5 लाखांपर्यंत 80C वजावट मिळते (lock-in 5 वर्षे).',
-              en: 'A 5-year tax-saving FD gets an 80C deduction up to ₹1.5 lakh (5-year lock-in).',
+              mr: '5-वर्षांच्या Tax-saving FD मध्ये कलम 123 (जुने 80C) अंतर्गत वजावट मिळते — PF, LIC इत्यादींसह एकूण ₹1.5 लाखांपर्यंत, आणि फक्त जुन्या tax regime मध्ये (lock-in 5 वर्षे).',
+              en: 'A 5-year tax-saving FD gets a deduction under section 123 (old 80C) — up to ₹1.5 lakh in total, counted together with PF, LIC and similar savings, and only in the old tax regime (5-year lock-in).',
             },
           ].map((p, i) => (
             <div key={i} className="glass-card flex items-start gap-2 p-4 text-sm text-slate-300 font-deva">

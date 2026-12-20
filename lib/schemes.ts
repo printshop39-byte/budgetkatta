@@ -147,8 +147,8 @@ export const womenHomeLoanPerks: Perk[] = [
     icon: 'receipt',
     title: { mr: 'वेगळी करसवलत', en: 'Separate tax benefits' },
     detail: {
-      mr: 'संयुक्त मालकी (joint ownership) व सह-कर्जदार असल्यास दोघांनाही स्वतंत्र करसवलत (80C / 24(b)) मिळू शकते — पात्रता व tax regime तपासा; नवीन regime मध्ये बहुतांश वजावटी मिळत नाहीत.',
-      en: 'With joint ownership and co-borrowing, both may be able to claim 80C / 24(b) benefits separately — check eligibility and tax regime; most deductions are not available under the new regime.',
+      mr: 'संयुक्त मालकी (joint ownership) व सह-कर्जदार असल्यास दोघांनाही कलम 123 (जुने 80C) व कलम 22 (जुने 24(b)) ची स्वतंत्र करसवलत मिळू शकते — पात्रता व tax regime तपासा; नवीन regime मध्ये बहुतांश वजावटी मिळत नाहीत.',
+      en: 'With joint ownership and co-borrowing, both may be able to claim section 123 (old 80C) and section 22 (old 24(b)) benefits separately — check eligibility and tax regime; most deductions are not available under the new regime.',
     },
   },
 ];
@@ -282,14 +282,14 @@ export const studentLoanTypes: LoanTypeRow[] = [
   },
 ];
 
-// 80E व इतर विद्यार्थी फायदे.
+// कलम 129 (जुने 80E) व इतर विद्यार्थी फायदे.
 export const studentPerks: Perk[] = [
   {
     icon: 'receipt',
-    title: { mr: 'कलम 80E करसवलत', en: 'Section 80E tax benefit' },
+    title: { mr: 'कलम 129 (जुने 80E) करसवलत', en: 'Section 129 (old 80E) tax benefit' },
     detail: {
-      mr: 'education loan च्या व्याजावर पूर्ण करसवलत — वरची मर्यादा नाही, परतफेड सुरू झाल्यापासून 8 वर्षांपर्यंत.',
-      en: 'Full tax deduction on education-loan interest — no upper limit, for up to 8 years from when repayment starts.',
+      mr: 'education loan च्या व्याजावर पूर्ण करसवलत — वरची मर्यादा नाही. व्याज भरायला सुरुवात केलेल्या वर्षापासून जास्तीत जास्त 8 वर्षे, किंवा व्याज पूर्ण फिटेपर्यंत (जे आधी होईल ते). फक्त जुन्या tax regime मध्ये. कर्ज बँक, सरकारने अधिसूचित केलेली वित्तीय संस्था किंवा मान्यताप्राप्त धर्मादाय संस्थेचे असावे.',
+      en: 'Full tax deduction on education-loan interest — no upper limit. It runs for up to 8 years from the year you start paying interest, or until the interest is fully paid, whichever is earlier. Only in the old tax regime. The loan must be from a bank, a government-notified financial institution or an approved charitable institution.',
     },
   },
 ];

@@ -112,7 +112,7 @@ export const insuranceTypes: InsuranceType[] = [
     who: { mr: 'प्रत्येक व्यक्ती व कुटुंबासाठी आवश्यक.', en: 'Essential for every individual and family.' },
     benefits: [
       { mr: 'कॅशलेस उपचार सुविधा', en: 'Cashless treatment facility' },
-      { mr: 'कर सवलत (80D)', en: 'Tax benefit under Section 80D' },
+      { mr: 'कर सवलत — कलम 126 (जुने 80D), फक्त जुन्या tax regime मध्ये', en: 'Tax benefit under section 126 (old 80D), only in the old tax regime' },
     ],
     check: [
       { mr: 'रूम रेंट मर्यादा व को-पे', en: 'Room rent limit and co-pay' },

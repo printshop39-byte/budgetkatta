@@ -125,7 +125,7 @@ export const loanProducts: LoanProduct[] = [
     maxTenureMonths: 180,
     collateralRequired: false,
     maxAmount: 15000000,
-    features: ['Moratorium period', 'Tax benefit u/s 80E'],
+    features: ['Moratorium period', 'Tax benefit u/s 129 (old 80E)'],
   },
   {
     id: 'muthoot-gold',

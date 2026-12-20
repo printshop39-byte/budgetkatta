@@ -37,7 +37,7 @@ const LOANS: Record<string, LoanContent> = {
     points: [
       { mr: 'मुदत साधारणत: २० ते ३० वर्षांपर्यंत', en: 'Tenure usually 20–30 years' },
       { mr: 'मालमत्ता तारण (collateral) म्हणून ठेवली जाते', en: 'The property is held as collateral' },
-      { mr: 'करसवलत मिळू शकते (कलम 80C / 24(b)) — तुमचा tax regime व पात्रता तपासा; नवीन regime मध्ये बहुतांश वजावटी मिळत नाहीत', en: 'Tax benefits may be available (sections 80C / 24(b)) — check your tax regime and eligibility; most deductions are not available under the new regime' },
+      { mr: 'करसवलत मिळू शकते — कलम 123 (जुने 80C) व कलम 22 (जुने 24(b)); तुमचा tax regime व पात्रता तपासा; नवीन regime मध्ये बहुतांश वजावटी मिळत नाहीत', en: 'Tax benefits may be available — section 123 (old 80C) and section 22 (old 24(b)); check your tax regime and eligibility; most deductions are not available under the new regime' },
     ],
   },
   'personal-loan': {
@@ -82,7 +82,7 @@ const LOANS: Record<string, LoanContent> = {
     points: [
       { mr: 'सह-अर्जदार (पालक) सहसा आवश्यक', en: 'A co-applicant (parent) is usually required' },
       { mr: 'मोरॅटोरियम — कोर्स काळात हप्ता नाही', en: 'Moratorium — no EMI during the course' },
-      { mr: 'कलम 80E अंतर्गत व्याजावर करसवलत', en: 'Tax benefit on interest under section 80E' },
+      { mr: 'कलम 129 (जुने 80E) अंतर्गत व्याजावर करसवलत — फक्त जुन्या tax regime मध्ये व पात्र lender असल्यास', en: 'Tax benefit on interest under section 129 (old 80E) — only in the old tax regime and with an eligible lender' },
     ],
   },
   'gold-loan': {

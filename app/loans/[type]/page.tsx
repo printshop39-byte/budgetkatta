@@ -68,7 +68,7 @@ const LOANS: Record<string, LoanContent> = {
     points: [
       { mr: 'वाहन तारण म्हणून ठेवले जाते', en: 'The vehicle serves as collateral' },
       { mr: 'मुदत साधारणत: ३ ते ७ वर्षे', en: 'Tenure usually 3–7 years' },
-      { mr: 'किंमतीच्या ८०–९०% पर्यंत कर्ज', en: 'Up to 80–90% of the on-road price' },
+      { mr: 'किंमतीच्या ८०–९०% पर्यंत कर्ज', en: 'Up to 80–90% of the vehicle’s price' },
     ],
   },
   'education-loan': {
@@ -98,7 +98,8 @@ const LOANS: Record<string, LoanContent> = {
     points: [
       { mr: 'सोने तारण म्हणून ठेवले जाते', en: 'Gold is pledged as collateral' },
       { mr: 'कमी कागदपत्रे, जलद मंजुरी', en: 'Minimal documents, fast approval' },
-      { mr: 'सोन्याच्या मूल्याच्या ७५% पर्यंत कर्ज', en: 'Up to 75% of the gold value' },
+      // RBI Credit Facilities Directions 2025, same table for banks, co-operative banks and NBFCs; read 20 December 2026.
+      { mr: 'RBI ची कमाल मर्यादा (वैयक्तिक वापराचे कर्ज): ₹2.5 लाखांपर्यंत सोन्याच्या मूल्याच्या 85%, ₹5 लाखांपर्यंत 80%, त्यावर 75% — संस्था यापेक्षा कमी देऊ शकते', en: 'RBI’s maximum (loans for personal use): 85% of the gold value up to ₹2.5 lakh, 80% up to ₹5 lakh, 75% above that — a lender may offer less' },
     ],
   },
   'business-loan': {

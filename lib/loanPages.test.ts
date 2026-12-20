@@ -44,4 +44,18 @@ describe('loan type pages in both languages', () => {
     }
     expect(own.reduce((rest, [tag]) => rest.replace(tag, ''), markup)).not.toMatch(MARATHI);
   });
+
+  it('the gold loan limit follows the three RBI slabs and promises no amount', () => {
+    const gold = pairs.filter((p) => p.en.includes('gold value'));
+    expect(gold).toHaveLength(1);
+    expect(gold[0].en).toBe('RBI’s maximum (loans for personal use): 85% of the gold value up to ₹2.5 lakh, 80% up to ₹5 lakh, 75% above that — a lender may offer less');
+    expect(gold[0].mr).toBe('RBI ची कमाल मर्यादा (वैयक्तिक वापराचे कर्ज): ₹2.5 लाखांपर्यंत सोन्याच्या मूल्याच्या 85%, ₹5 लाखांपर्यंत 80%, त्यावर 75% — संस्था यापेक्षा कमी देऊ शकते');
+    expect(content).not.toContain('७५%');
+  });
+
+  it('the vehicle loan share means the same in both languages', () => {
+    const share = pairs.filter((p) => p.mr.includes('८०–९०%'));
+    expect(share).toEqual([{ mr: 'किंमतीच्या ८०–९०% पर्यंत कर्ज', en: 'Up to 80–90% of the vehicle’s price' }]);
+    expect(content).not.toContain('on-road');
+  });
 });

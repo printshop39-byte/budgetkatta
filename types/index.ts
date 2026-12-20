@@ -29,7 +29,8 @@ export interface FDRateRow {
   tenureLabel: string;
   tenureMonths: number;
   regularRate: number;
-  seniorRate: number;
+  /** null = the bank's page gives no figure; "check with bank" is shown. */
+  seniorRate: number | null;
 }
 
 export interface FDRate {

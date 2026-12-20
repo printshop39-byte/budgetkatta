@@ -1,5 +1,7 @@
 // lib/data.ts — static seed data used until MongoDB is connected.
-// Rates are illustrative samples for demo only — not live financial data.
+// FD rates were read on each bank's own page; sources, dates and conditions are in
+// lib/rateSources.ts. The other rows are samples, except the home loans taken from
+// lib/bankRates.ts.
 
 import type { FDRate, LoanProduct, SIPFund, InsurancePlan } from '@/types';
 
@@ -11,15 +13,17 @@ const checkedHome = (id: string) => {
   return { roiMin: b.rateMin, roiMax: b.rateMax, processingFee: b.fee!.en };
 };
 
+// 777 days, 555 days and 2 years are the best rate of their bank: "Top FD Rates" needs them.
 export const fdRates: FDRate[] = [
   {
     id: 'sbi',
     bankName: 'State Bank of India',
     bankType: 'govt',
     rates: [
-      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.8, seniorRate: 7.3 },
-      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.75, seniorRate: 7.25 },
-      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.5, seniorRate: 7.5 },
+      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.5, seniorRate: 7.0 },
+      { tenureLabel: '777 days', tenureMonths: 26, regularRate: 6.75, seniorRate: null },
+      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.3, seniorRate: 6.8 },
+      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.05, seniorRate: 7.05 },
     ],
   },
   {
@@ -28,8 +32,8 @@ export const fdRates: FDRate[] = [
     bankType: 'private',
     rates: [
       { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.6, seniorRate: 7.1 },
-      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 7.0, seniorRate: 7.5 },
-      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 7.0, seniorRate: 7.5 },
+      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.9, seniorRate: 7.5 },
+      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.75, seniorRate: 7.25 },
     ],
   },
   {
@@ -37,9 +41,9 @@ export const fdRates: FDRate[] = [
     bankName: 'ICICI Bank',
     bankType: 'private',
     rates: [
-      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.7, seniorRate: 7.2 },
-      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 7.0, seniorRate: 7.5 },
-      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.9, seniorRate: 7.4 },
+      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.6, seniorRate: 7.1 },
+      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.9, seniorRate: 7.5 },
+      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.75, seniorRate: 7.25 },
     ],
   },
   {
@@ -47,9 +51,10 @@ export const fdRates: FDRate[] = [
     bankName: 'Bank of Baroda',
     bankType: 'govt',
     rates: [
-      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.85, seniorRate: 7.35 },
-      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 7.15, seniorRate: 7.65 },
-      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.5, seniorRate: 7.4 },
+      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.25, seniorRate: 6.75 },
+      { tenureLabel: '555 days', tenureMonths: 18, regularRate: 6.95, seniorRate: 7.45 },
+      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.25, seniorRate: 6.75 },
+      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.3, seniorRate: 6.9 },
     ],
   },
   {
@@ -57,9 +62,10 @@ export const fdRates: FDRate[] = [
     bankName: 'Kotak Mahindra Bank',
     bankType: 'private',
     rates: [
-      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 7.1, seniorRate: 7.6 },
-      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 7.0, seniorRate: 7.5 },
-      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.2, seniorRate: 6.7 },
+      { tenureLabel: '1 year', tenureMonths: 12, regularRate: 6.6, seniorRate: 7.35 },
+      { tenureLabel: '2 years', tenureMonths: 24, regularRate: 7.0, seniorRate: 7.75 },
+      { tenureLabel: '3 years', tenureMonths: 36, regularRate: 6.75, seniorRate: 7.25 },
+      { tenureLabel: '5 years', tenureMonths: 60, regularRate: 6.75, seniorRate: 7.25 },
     ],
   },
 ];

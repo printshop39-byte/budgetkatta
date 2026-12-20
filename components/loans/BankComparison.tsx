@@ -2,7 +2,7 @@
 import { ExternalLink, Info } from 'lucide-react';
 import { useLanguageStore } from '@/store/languageStore';
 import { track } from '@/lib/analytics';
-import { BANKS_PENDING, BANK_DISCLAIMER, BANK_NOTE, BANK_RATES, formatRateRange } from '@/lib/bankRates';
+import { BANKS_PENDING, BANK_DISCLAIMER, BANK_NOTE, BANK_RATES, RATE_ASK, formatRateRange } from '@/lib/bankRates';
 
 export default function BankComparison() {
   const mr = useLanguageStore((s) => s.language) === 'mr';
@@ -19,13 +19,17 @@ export default function BankComparison() {
           <article key={b.id} className="glass-card p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-display text-lg font-bold text-slate-100">{b.bank}</h3>
-              <p className="font-display text-xl font-extrabold text-amber-400">
-                {formatRateRange(b.rateMin, b.rateMax)}{' '}
-                <span className="text-xs font-medium text-slate-400">{mr ? 'वार्षिक' : 'p.a.'}</span>
-                <span className="ml-2 rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300 font-deva">
-                  {b.rateKind === 'from' ? (mr ? 'सुरुवातीचा दर' : 'Starting rate') : mr ? 'दराची श्रेणी' : 'Rate range'}
-                </span>
-              </p>
+              {b.rateKind === 'ask' ? (
+                <p className="text-base font-bold text-amber-400 font-deva">{RATE_ASK[mr ? 'mr' : 'en']}</p>
+              ) : (
+                <p className="font-display text-xl font-extrabold text-amber-400">
+                  {formatRateRange(b.rateMin, b.rateMax)}{' '}
+                  <span className="text-xs font-medium text-slate-400">{mr ? 'वार्षिक' : 'p.a.'}</span>
+                  <span className="ml-2 rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300 font-deva">
+                    {b.rateKind === 'from' ? (mr ? 'सुरुवातीचा दर' : 'Starting rate') : mr ? 'दराची श्रेणी' : 'Rate range'}
+                  </span>
+                </p>
+              )}
               {b.rateNote && <p className="w-full text-xs text-slate-400 font-deva">{b.rateNote[mr ? 'mr' : 'en']}</p>}
             </div>
             <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -62,7 +66,12 @@ export default function BankComparison() {
                   </a>
                 </>
               )}{' '}
-              · {mr ? 'पडताळणी' : 'Verified'}: {b.verifiedOn}
+              {b.rateCheckedOn && (
+                <>
+                  · {mr ? 'दर तपासणी' : 'Rate checked'}: {b.rateCheckedOn} ({mr ? 'निश्चित नाही' : 'not confirmed'}){' '}
+                </>
+              )}
+              · {b.rateKind === 'ask' ? (mr ? 'शुल्क व अटी पडताळणी' : 'Fees and terms verified') : mr ? 'पडताळणी' : 'Verified'}: {b.verifiedOn}
             </p>
           </article>
         ))}

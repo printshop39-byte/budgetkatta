@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { loanProducts } from '@/lib/data';
 import { checkedBank, loanRangeText, loanRateText } from '@/lib/loanRates';
+import { rateCondition, sourceOf } from '@/lib/rateSources';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { useLanguageStore } from '@/store/languageStore';
 import { getTranslation } from '@/lib/i18n';
@@ -14,6 +15,7 @@ import CreditCardOffers from '@/components/CreditCardOffers';
 import SegmentEntryCards from '@/components/schemes/SegmentEntryCards';
 import EMICalculator from '@/components/calculators/EMICalculator';
 import DataSourceBadge from '@/components/shared/DataSourceBadge';
+import RateSourceNote from '@/components/shared/RateSourceNote';
 import DocumentChecklist from '@/components/shared/DocumentChecklist';
 import CalculatorDisclaimer from '@/components/shared/CalculatorDisclaimer';
 import { Icon } from '@/components/shared/Icon';
@@ -43,8 +45,9 @@ export default function LoansPage() {
   const rows = loans.filter((l) => l.loanType === type);
   const mr = language === 'mr';
   const checked = rows.flatMap((r) => checkedBank(r) ?? []);
-  const rate = rows.length ? loanRangeText(rows, language, ' – ') : '—';
-  const fee = checked.length
+  const sourced = rows.some((r) => sourceOf(r.id));
+  const rate = rows.length ? loanRangeText(rows, language) : '—';
+  const fee = rows.length > 1
     ? mr ? 'बँकेनुसार; खालील तक्ता पाहा' : 'Varies by bank; see the table below'
     : rows[0]?.processingFee ?? '—';
   const tenure = rows.length
@@ -115,17 +118,19 @@ export default function LoansPage() {
           </span>
           <h2 className="font-display text-xl font-bold text-slate-200 font-deva">{loanLabel}</h2>
           {/* Checked rows carry their own source and date below the table */}
-          {!checked.length && <span className="ml-auto"><DataSourceBadge source={source} updatedAt={updatedAt} /></span>}
+          {!sourced && <span className="ml-auto"><DataSourceBadge source={source} updatedAt={updatedAt} /></span>}
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
-            { label: t('loan.f_rate'), value: rate },
+            { label: t('loan.f_rate'), value: rate, condition: rateCondition(rows, language) },
             { label: t('loan.f_fee'), value: fee },
-            { label: t('loan.f_tenure'), value: tenure },
+            // Only home-loan tenures were read on the bank's page
+            { label: t('loan.f_tenure') + (sourced && !checked.length ? (mr ? ' (तपासलेला नाही)' : ' (not checked)') : ''), value: tenure },
           ].map((s) => (
             <div key={s.label} className="rounded-xl bg-slate-900/[0.035] p-3 text-center">
               <p className="text-base font-bold text-bk-gold">{s.value}</p>
+              {s.condition && <p className="mt-1 text-xs text-slate-400 font-deva">{s.condition}</p>}
               <p className="mt-1 text-xs text-slate-400 font-deva">{s.label}</p>
             </div>
           ))}
@@ -240,21 +245,7 @@ export default function LoansPage() {
                 </p>
               </div>
             )}
-            {rows.some((r) => r.id === 'hdfc-gold') && (
-              <p className="p-3 text-xs leading-relaxed text-slate-400 font-deva">
-                {mr
-                  ? 'HDFC Bank: गोल्ड लोनचा सध्याचा दर व शुल्क बँकेच्या अधिकृत पानावरून निश्चित करता आले नाही, म्हणून आकडा दाखवलेला नाही.'
-                  : "HDFC Bank: we could not confirm the current gold-loan rate and fee on the bank's official page, so no figure is shown."}{' '}
-                <a
-                  href="https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline"
-                >
-                  {mr ? 'अधिकृत पान' : 'Official page'}
-                </a>
-              </p>
-            )}
+            <RateSourceNote rows={rows.filter((r) => !checkedBank(r))} className="p-3" />
           </div>
         </div>
       </div>

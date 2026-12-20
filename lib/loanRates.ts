@@ -12,14 +12,13 @@ export const checkedBank = (l: LoanProduct): BankRate | undefined => BANK_RATES.
 const hasRate = (l: LoanProduct) => typeof l.roiMin === 'number' && typeof l.roiMax === 'number';
 
 export function loanRateText(l: LoanProduct, lang: Lang): string {
-  if (!hasRate(l)) return RATE_ASK[lang];
-  return checkedBank(l) ? formatRateRange(l.roiMin, l.roiMax) : `${l.roiMin}%–${l.roiMax}%`;
+  return hasRate(l) ? formatRateRange(l.roiMin, l.roiMax) : RATE_ASK[lang];
 }
 
-/** Range over the rows of one loan type. When only one of several banks has a rate it is named, so its rate does not read as every bank's. */
-export function loanRangeText(rows: LoanProduct[], lang: Lang, dash = '–'): string {
+/** Range over the rows of one loan type. When only one lender has a rate it is named, so its rate does not read as every lender's. */
+export function loanRangeText(rows: LoanProduct[], lang: Lang): string {
   const known = rows.filter(hasRate);
   if (!known.length) return RATE_ASK[lang];
-  if (known.length === 1 && rows.length > 1) return `${known[0].bankName}: ${loanRateText(known[0], lang)}`;
-  return `${Math.min(...known.map((r) => r.roiMin as number))}%${dash}${Math.max(...known.map((r) => r.roiMax as number))}%`;
+  if (known.length === 1) return `${known[0].bankName}: ${loanRateText(known[0], lang)}`;
+  return formatRateRange(Math.min(...known.map((r) => r.roiMin as number)), Math.max(...known.map((r) => r.roiMax as number)));
 }

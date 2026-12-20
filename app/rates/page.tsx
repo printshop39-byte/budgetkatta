@@ -7,7 +7,7 @@ import { getTranslation } from '@/lib/i18n';
 import { useRemoteData } from '@/lib/useRemoteData';
 import { fdRates, loanProducts } from '@/lib/data';
 import { loanRangeText } from '@/lib/loanRates';
-import { bestFdRow, fdRateText, sourceOf, tenureText } from '@/lib/rateSources';
+import { bestFdRow, fdRateText, rateCondition, sourceOf, tenureText } from '@/lib/rateSources';
 import DataSourceBadge from '@/components/shared/DataSourceBadge';
 import RateSourceNote from '@/components/shared/RateSourceNote';
 import FDCalculator from '@/components/calculators/FDCalculator';
@@ -108,9 +108,9 @@ export default function RatesPage() {
     .map((type) => {
       const rows = loans.filter((l) => l.loanType === type);
       if (!rows.length) return null;
-      return { type, text: loanRangeText(rows, language) };
+      return { type, text: loanRangeText(rows, language), condition: rateCondition(rows, language) };
     })
-    .filter(Boolean) as { type: string; text: string }[];
+    .filter(Boolean) as { type: string; text: string; condition?: string }[];
 
   return (
     <PageShell titleKey="rates.title" subtitleKey="rates.subtitle">
@@ -155,9 +155,11 @@ export default function RatesPage() {
                 <p className="mt-1 font-display text-lg font-bold text-bk-gold">
                   {l.text}
                 </p>
+                {l.condition && <p className="mt-1 text-xs text-slate-400 font-deva">{l.condition}</p>}
               </div>
             ))}
           </div>
+          <RateSourceNote rows={loans} className="mt-3" />
         </section>
 
         {/* Market information */}

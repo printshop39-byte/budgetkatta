@@ -1,7 +1,7 @@
 // lib/data.ts — static seed data used until MongoDB is connected.
-// FD rates were read on each bank's own page; sources, dates and conditions are in
-// lib/rateSources.ts. The other rows are samples, except the home loans taken from
-// lib/bankRates.ts.
+// FD and loan rates and fees were read on each lender's own page; sources, dates and
+// conditions are in lib/rateSources.ts. A rate the page does not settle is null. Loan
+// tenures, maximum amounts and features, SIP funds and insurance plans are samples only.
 
 import type { FDRate, LoanProduct, SIPFund, InsurancePlan } from '@/types';
 
@@ -95,9 +95,9 @@ export const loanProducts: LoanProduct[] = [
     id: 'icici-personal',
     bankName: 'ICICI Bank',
     loanType: 'personal',
-    roiMin: 10.5,
-    roiMax: 16.0,
-    processingFee: 'Up to 2.5%',
+    roiMin: 10.25,
+    roiMax: 16.5,
+    processingFee: 'Up to 2% + taxes',
     maxTenureMonths: 72,
     collateralRequired: false,
     maxAmount: 2500000,
@@ -107,9 +107,9 @@ export const loanProducts: LoanProduct[] = [
     id: 'axis-vehicle',
     bankName: 'Axis Bank',
     loanType: 'vehicle',
-    roiMin: 9.1,
-    roiMax: 12.0,
-    processingFee: 'Up to 1%',
+    roiMin: null,
+    roiMax: null,
+    processingFee: 'Up to 2% + GST',
     maxTenureMonths: 84,
     collateralRequired: true,
     maxAmount: 5000000,
@@ -119,8 +119,8 @@ export const loanProducts: LoanProduct[] = [
     id: 'bob-education',
     bankName: 'Bank of Baroda',
     loanType: 'education',
-    roiMin: 8.15,
-    roiMax: 10.6,
+    roiMin: null,
+    roiMax: null,
     processingFee: 'Nil up to ₹7.5L',
     maxTenureMonths: 180,
     collateralRequired: false,
@@ -131,9 +131,9 @@ export const loanProducts: LoanProduct[] = [
     id: 'muthoot-gold',
     bankName: 'Muthoot Finance',
     loanType: 'gold',
-    roiMin: 9.0,
-    roiMax: 22.0,
-    processingFee: 'Up to 1%',
+    roiMin: 9.6,
+    roiMax: 24.0,
+    processingFee: '—',
     maxTenureMonths: 36,
     collateralRequired: true,
     maxAmount: 5000000,
@@ -145,7 +145,7 @@ export const loanProducts: LoanProduct[] = [
     loanType: 'gold',
     roiMin: null,
     roiMax: null,
-    processingFee: '—',
+    processingFee: 'Up to 1% + taxes',
     maxTenureMonths: 24,
     collateralRequired: true,
     maxAmount: 4000000,

@@ -1,4 +1,4 @@
-// lib/rateSources.ts — where the FD rates in lib/data.ts were read.
+// lib/rateSources.ts — where the FD and loan rates in lib/data.ts were read.
 //
 // DATA RULE (same as lib/bankRates.ts): a figure is shown only when the lender's own
 // page states it. Entries are keyed by the row id in lib/data.ts. Database rows have
@@ -64,6 +64,55 @@ export const RATE_SOURCES: Record<string, RateSource> = {
     checkedOn: CHECKED,
     url: 'https://www.kotak.bank.in/en/personal-banking/deposits/fixed-deposit/fixed-deposit-interest-rate.html',
   },
+
+  // Loans
+  'icici-personal': {
+    note: {
+      mr: 'दर उत्पन्न, क्रेडिट प्रोफाइल व नोकरीच्या प्रकारानुसार बदलतो. पानावर लागू तारीख नमूद नाही.',
+      en: 'the rate depends on income, credit profile and employer. The page states no effective date.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates',
+  },
+  // The rate table says 8.85%–11.70%, the FAQ on the same page 8.90%–11.80%.
+  'axis-vehicle': {
+    note: {
+      mr: 'बँकेच्या कार लोन पानावर दोन वेगळ्या दर-श्रेणी दिल्या आहेत, म्हणून आकडा दाखवलेला नाही. ₹700 + GST दस्तऐवज शुल्क वेगळे.',
+      en: "the bank's car-loan page gives two different rate ranges, so no figure is shown. A documentation charge of ₹700 + GST is extra.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.axis.bank.in/loans/car-loan/interest-rates-charges',
+  },
+  // The printed rates still add up from the old BRLLR of 8.15%.
+  'bob-education': {
+    note: {
+      mr: 'पानावरील शैक्षणिक कर्जाचे दर बँकेच्या 5 डिसेंबर 2026 पासूनच्या मूळ दराशी (BRLLR 8.65%) जुळत नाहीत, म्हणून आकडा दाखवलेला नाही. शुल्क Baroda Gyan योजनेसाठी.',
+      en: "the education-loan rates on the page do not match the bank's base rate since 5 December 2026 (BRLLR 8.65%), so no figure is shown. The fee is for the Baroda Gyan scheme.",
+    },
+    checkedOn: CHECKED,
+    url: 'https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates',
+  },
+  'muthoot-gold': {
+    short: {
+      mr: '9.60% फक्त एका balance-transfer योजनेत, व्याज 3 महिन्यांत भरल्यास; सवलत न मिळाल्यास 24%',
+      en: '9.60% only in one balance-transfer scheme, if interest is paid within 3 months; 24% without the rebate',
+    },
+    note: {
+      mr: 'दर योजना, रक्कम व शाखेच्या विभागानुसार बदलतो. पानावर लागू तारीख व प्रक्रिया शुल्क नमूद नाही.',
+      en: 'The rate depends on the scheme, amount and branch region. The page states no effective date or processing fee.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.muthootfinance.com/gold-loan/schemes',
+  },
+  // The page gives only past figures (July–September 2026), not the rate on offer now.
+  'hdfc-gold': {
+    note: {
+      mr: 'सध्याचा दर पानावर नमूद नाही; तिथे फक्त जुलै–सप्टेंबर 2026 मधील कर्जांची आकडेवारी आहे, म्हणून आकडा दाखवलेला नाही. मूल्यांकन शुल्क वेगळे.',
+      en: 'the page does not state the current rate, only figures for loans given in July–September 2026, so no figure is shown. Valuation charges are extra.',
+    },
+    checkedOn: CHECKED,
+    url: 'https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges',
+  },
 };
 
 /** Source of a row of lib/data.ts, or undefined for a database row. */
@@ -72,6 +121,10 @@ export function sourceOf(id: string): RateSource | undefined {
   if (home?.rateNote) return { note: home.rateNote, checkedOn: home.rateCheckedOn ?? home.verifiedOn, url: home.sourceUrl };
   return RATE_SOURCES[id];
 }
+
+/** The condition to print right next to the rate of these rows, if any. */
+export const rateCondition = (rows: { id: string }[], lang: Lang): string | undefined =>
+  rows.map((r) => sourceOf(r.id)?.short?.[lang]).find(Boolean);
 
 /** Highest regular rate of a bank, or null when it has no rates. */
 export const bestFdRow = (b: FDRate): FDRateRow | null =>

@@ -15,6 +15,8 @@ const latinDigits = (s: string) => s.replace(/[०-९]/g, (d) => String('०१
 const withoutStyleAndComments = (s: string) =>
   s.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/className="[^"]*"/g, '');
 
+const RBI_URL = 'https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0';
+
 const start = page.indexOf('{/* Market information */}');
 const end = page.indexOf('{/* Real Estate & Rent Tracker */}');
 const market = withoutStyleAndComments(page.slice(start, end));
@@ -39,13 +41,22 @@ describe('/rates shows no gold or silver price', () => {
     expect(layout).not.toMatch(/सोने|चांदी|gold|silver/i);
   });
 
-  it('has no number in the market section except the repo rate and its review date', () => {
+  it('has no number in the market section except the repo rate and its dates', () => {
     expect(start).toBeGreaterThan(0);
     expect(end).toBeGreaterThan(start);
     const text = latinDigits(market).replace(/<\/?[a-z][a-z0-9]*/g, '');
     expect(text.match(/>\d{1,2}\.\d{2}%>/g)).toHaveLength(1);
-    const others = text.replace(/>\d{1,2}\.\d{2}%>/, '').replace(/reviewed \d{1,2} \S+ \d{4}|आढावा \d{1,2} \S+ \d{4}/g, '');
+    const others = text.replace(/>\d{1,2}\.\d{2}%>/, '')
+      .replace(RBI_URL, '')
+      .replace(/(Effective|checked) \d{1,2} \S+ \d{4}|\d{1,2} \S+ \d{4} पासून लागू|तपासणी \d{1,2} \S+ \d{4}/g, '');
     expect(others).not.toMatch(/\d|₹|\bRs\b|\bINR\b|रुपये/);
+  });
+
+  it('shows the repo rate RBI set on 4 December 2026, with its dates and source', () => {
+    expect(market).toContain('>6.00%<');
+    expect(market).toContain('४ डिसेंबर २०२६ पासून लागू');
+    expect(market).toContain('Effective 4 December 2026');
+    expect(page).not.toContain('6.50%');
   });
 
   it('puts only fixed text in the market section, never a computed value', () => {
@@ -72,20 +83,21 @@ describe('/rates shows no gold or silver price', () => {
     }
   });
 
-  it('keeps the whole notice and one safe link to IBJA', () => {
+  it('keeps the whole notice and safe links to RBI and IBJA only', () => {
     for (const sentence of [
       'आजचा दर ', ' वर पाहा किंवा सराफाला विचारा.', 'Check ', " or ask your jeweller for today's rate.",
     ]) {
       expect(market).toContain(sentence);
     }
     const links = market.match(/<a\s[^>]*>\s*[^<]*/g) ?? [];
-    expect(links).toHaveLength(1);
-    expect(links[0]).toMatch(/href="https:\/\/ibjarates\.com\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*>\s*IBJA\s*$/);
+    expect(links).toHaveLength(2);
+    expect(links[0]).toContain(`href="${RBI_URL}" target="_blank" rel="noopener noreferrer"`);
+    expect(links[1]).toMatch(/href="https:\/\/ibjarates\.com\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*>\s*IBJA\s*$/);
   });
 
   it('reads no data except our own FD and loan lists', () => {
     expect(Array.from(page.matchAll(/useRemoteData<\w+>\('([^']+)'/g), (m) => m[1])).toEqual(['/api/fd', '/api/loans']);
     expect(page).not.toMatch(/\bfetch\(|axios|WebSocket|EventSource/);
-    expect(page.match(/https?:\/\/[^"'`\s]+/g)).toEqual(['https://ibjarates.com/']);
+    expect(page.match(/https?:\/\/[^"'`\s]+/g)).toEqual([RBI_URL, 'https://ibjarates.com/']);
   });
 });

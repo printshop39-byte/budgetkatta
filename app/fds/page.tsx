@@ -49,8 +49,8 @@ const FD_FAQ: { q: Bi; a: Bi }[] = [
   {
     q: { mr: 'FD वर कर (tax) लागतो का?', en: 'Is FD interest taxable?' },
     a: {
-      mr: 'होय. व्याज तुमच्या उत्पन्नात गणले जाते व slab नुसार करपात्र असते. वर्षाला ₹40,000 (ज्येष्ठ ₹50,000) पेक्षा जास्त व्याजावर बँक TDS कापते.',
-      en: 'Yes. Interest is added to your income and taxed per your slab. Banks deduct TDS on interest above ₹40,000/yr (₹50,000 for seniors).',
+      mr: 'होय. व्याज तुमच्या उत्पन्नात गणले जाते व slab नुसार करपात्र असते. एका बँकेतील व्याज वर्षाला ₹50,000 (ज्येष्ठ नागरिक ₹1,00,000) पेक्षा जास्त असल्यास बँक TDS कापते.',
+      en: 'Yes. Interest is added to your income and taxed per your slab. Banks deduct TDS if your interest at that bank exceeds ₹50,000/yr (₹1,00,000 for seniors).',
     },
   },
   {
@@ -232,12 +232,12 @@ export default function FDPage() {
               en: "FD interest is added to your income and taxed as per your income-tax slab.",
             },
             {
-              mr: 'एका बँकेतील व्याज वर्षाला ₹40,000 (ज्येष्ठ नागरिक ₹50,000) पेक्षा जास्त असल्यास बँक 10% TDS कापते (PAN नसल्यास 20%).',
-              en: 'If interest in a bank exceeds ₹40,000/yr (₹50,000 for seniors), the bank deducts 10% TDS (20% without PAN).',
+              mr: 'एका बँकेतील व्याज वर्षाला ₹50,000 (ज्येष्ठ नागरिक ₹1,00,000) पेक्षा जास्त असल्यास बँक 10% TDS कापते (PAN नसल्यास 20%).',
+              en: 'If interest in a bank exceeds ₹50,000/yr (₹1,00,000 for seniors), the bank deducts 10% TDS (20% without PAN).',
             },
             {
-              mr: 'उत्पन्न करपात्र मर्यादेखाली असल्यास Form 15G / 15H देऊन TDS टाळता येतो.',
-              en: 'If your income is below the taxable limit, submit Form 15G / 15H to avoid TDS.',
+              mr: 'उत्पन्न करपात्र मर्यादेखाली असल्यास आणि अटी पूर्ण होत असल्यास Form 121 (पूर्वीचे Form 15G / 15H) देऊन TDS टाळता येतो.',
+              en: 'If your income is below the taxable limit and you meet the conditions, submit Form 121 (earlier Form 15G / 15H) to avoid TDS.',
             },
             {
               mr: '5-वर्षांच्या Tax-saving FD मध्ये ₹1.5 लाखांपर्यंत 80C वजावट मिळते (lock-in 5 वर्षे).',
@@ -250,6 +250,15 @@ export default function FDPage() {
             </div>
           ))}
         </div>
+        {/* Limits and Form 121: bank page below. Start date: Finance Bill 2025 memorandum, section 194A. */}
+        <p className="mt-3 text-xs leading-relaxed text-slate-400 font-deva">
+          {mr
+            ? 'TDS मर्यादा निवासी ग्राहकांसाठी, 1 एप्रिल 2025 पासून लागू. स्रोत: ICICI Bank. तपासणी: 2026-12-20. '
+            : 'TDS limits are for resident customers, effective 1 April 2025. Source: ICICI Bank. Checked: 2026-12-20. '}
+          <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit" target="_blank" rel="noopener noreferrer" className="underline">
+            {mr ? 'अधिकृत पान' : 'Official page'}
+          </a>
+        </p>
       </section>
 
       {/* FD vs SIP */}

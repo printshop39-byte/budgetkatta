@@ -144,11 +144,12 @@ export const LENDER_SOURCES: Record<string, RateSource> = {
   },
   'sbi-edu': {
     note: {
-      mr: 'तपासणीवेळी बँकेचे दर-पान उघडले नाही, म्हणून दर, रक्कम व तारण दाखवलेले नाही.',
-      en: "the bank's rate page did not open when we checked, so no figure is shown.",
+      mr: 'बँकेचे दर-पान सर्वांना उघडत नाही, म्हणून दर, रक्कम व तारण दाखवलेले नाही. बँकेच्या site वर Interest Rates → Loan Schemes → Education Loan Scheme येथे पाहा.',
+      en: "the bank's rate page does not open for everyone, so no figure is shown. On the bank's site, see Interest Rates → Loan Schemes → Education Loan Scheme.",
     },
     checkedOn: CHECKED,
-    url: 'https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme',
+    // The bank's main page: its education-loan rate page did not open for the site owner on 20 December 2026.
+    url: 'https://sbi.bank.in/',
   },
   'bajaj-pl': {
     note: {

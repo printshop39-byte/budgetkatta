@@ -68,6 +68,12 @@ describe('lender tables on the education-loan and women-loan pages', () => {
     }
   });
 
+  it('sends SBI education-loan visitors to the main page and says where the rates are', () => {
+    const { url, note } = LENDER_SOURCES['sbi-edu'];
+    expect(url).toBe('https://sbi.bank.in/');
+    for (const text of [note.mr, note.en]) expect(text).toContain('Interest Rates → Loan Schemes → Education Loan Scheme');
+  });
+
   it('prints the sources below the table and keeps the ad label and sponsored links', () => {
     const src = readFileSync('components/schemes/LenderComparison.tsx', 'utf8');
     expect(src).toContain('<RateSourceNote rows={lenders.map((l) => ({ id: l.id, bankName: l.name }))}');

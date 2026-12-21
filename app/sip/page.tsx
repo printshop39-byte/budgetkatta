@@ -31,7 +31,7 @@ export default function SIPPage() {
           {[
             { key: 'sip.risk_equity', tone: 'border-rose-200 bg-rose-50 text-rose-700', icon: 'rocket' },
             { key: 'sip.risk_hybrid', tone: 'border-amber-200 bg-amber-50 text-amber-700', icon: 'balance' },
-            { key: 'sip.risk_debt', tone: 'border-amber-400/40 bg-amber-400 text-amber-400', icon: 'safety' },
+            { key: 'sip.risk_debt', tone: 'border-emerald-200 bg-emerald-50 text-emerald-700', icon: 'safety' },
           ].map((r) => (
             <div key={r.key} className={`rounded-2xl border p-4 text-center ${r.tone}`}>
               <span className="inline-flex h-10 w-10 items-center justify-center"><Icon name={r.icon} className="h-6 w-6" /></span>

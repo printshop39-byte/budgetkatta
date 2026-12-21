@@ -1,7 +1,7 @@
 // lib/data.ts — static seed data used until MongoDB is connected.
 // FD and loan rates and fees were read on each lender's own page; sources, dates and
 // conditions are in lib/rateSources.ts. A rate the page does not settle is null. Loan
-// tenures, maximum amounts and features, SIP funds and insurance plans are samples only.
+// tenures, maximum amounts and features, and insurance plans are samples only.
 
 import type { FDRate, LoanProduct, SIPFund, InsurancePlan } from '@/types';
 
@@ -153,13 +153,8 @@ export const loanProducts: LoanProduct[] = [
   },
 ];
 
-export const sipFunds: SIPFund[] = [
-  { id: 'f1', fundName: 'Nippon India Small Cap', category: 'Small Cap', return3y: 28.4, return5y: 31.2, risk: 'high' },
-  { id: 'f2', fundName: 'Parag Parikh Flexi Cap', category: 'Flexi Cap', return3y: 21.6, return5y: 24.8, risk: 'medium' },
-  { id: 'f3', fundName: 'HDFC Balanced Advantage', category: 'Hybrid', return3y: 18.2, return5y: 17.5, risk: 'medium' },
-  { id: 'f4', fundName: 'ICICI Pru Bluechip', category: 'Large Cap', return3y: 17.9, return5y: 18.6, risk: 'low' },
-  { id: 'f5', fundName: 'Quant Mid Cap', category: 'Mid Cap', return3y: 26.1, return5y: 29.0, risk: 'high' },
-];
+// No fund is listed: earlier rows had made-up returns and risk levels next to real fund names.
+export const sipFunds: SIPFund[] = [];
 
 export const insurancePlans: InsurancePlan[] = [
   { id: 'i1', company: 'HDFC Ergo', planName: 'Optima Secure', insuranceType: 'health', annualPremium: 11500, features: ['No room rent cap', '2x cover'] },

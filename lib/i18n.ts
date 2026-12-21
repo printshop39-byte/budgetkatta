@@ -95,12 +95,8 @@ export const i18n: Record<Language, Record<string, string>> = {
 
     // --- SIP Page ---
     'sip.title': 'SIP / म्युच्युअल फंड',
-    'sip.subtitle': 'दीर्घकालीन गुंतवणुकीसाठी फंड तुलना व कॅल्क्युलेटर',
-    'sip.col_fund': 'फंडाचे नाव',
-    'sip.col_category': 'प्रकार',
-    'sip.col_3y': '3 वर्षे परतावा',
-    'sip.col_5y': '5 वर्षे परतावा',
-    'sip.col_risk': 'जोखीम',
+    'sip.subtitle': 'दीर्घकालीन गुंतवणुकीसाठी माहिती व कॅल्क्युलेटर',
+    'sip.no_returns': 'आम्ही फंडांचे परतावे दाखवत नाही. गुंतवणुकीपूर्वी फंड कंपनीच्या अधिकृत factsheet मध्ये परतावा, खर्च आणि जोखीम (riskometer) तपासा. मागील परतावा पुढे मिळेलच असे नाही.',
     'sip.calc_title': 'SIP परतावा कॅल्क्युलेटर',
     'sip.monthly_invest': 'मासिक गुंतवणूक (₹)',
     'sip.tenure_year': 'कालावधी (वर्षे)',
@@ -786,12 +782,8 @@ export const i18n: Record<Language, Record<string, string>> = {
 
     // --- SIP Page ---
     'sip.title': 'SIP / Mutual Funds',
-    'sip.subtitle': 'Fund comparison & calculator for long-term investing',
-    'sip.col_fund': 'Fund Name',
-    'sip.col_category': 'Category',
-    'sip.col_3y': '3-Year Return',
-    'sip.col_5y': '5-Year Return',
-    'sip.col_risk': 'Risk',
+    'sip.subtitle': 'Information and calculator for long-term investing',
+    'sip.no_returns': "We do not show fund returns. Before investing, check returns, costs and the riskometer in the fund house's official factsheet. Past returns may not continue.",
     'sip.calc_title': 'SIP Return Calculator',
     'sip.monthly_invest': 'Monthly Investment (₹)',
     'sip.tenure_year': 'Tenure (Years)',

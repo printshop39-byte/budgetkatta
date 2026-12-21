@@ -1,29 +1,18 @@
 ﻿'use client';
-import { sipFunds } from '@/lib/data';
-import { useRemoteData } from '@/lib/useRemoteData';
 import { useLanguageStore } from '@/store/languageStore';
 import { getTranslation } from '@/lib/i18n';
-import { useCompareStore } from '@/store/compareStore';
 import { useLeadFormStore } from '@/store/leadFormStore';
 import SIPCalculator from '@/components/calculators/SIPCalculator';
 import BrokerOffers from '@/components/BrokerOffers';
-import BadgeChip from '@/components/shared/BadgeChip';
-import DataSourceBadge from '@/components/shared/DataSourceBadge';
-import TableSkeleton from '@/components/shared/TableSkeleton';
 import CalculatorDisclaimer from '@/components/shared/CalculatorDisclaimer';
 import DocumentChecklist from '@/components/shared/DocumentChecklist';
 import { sipDocuments } from '@/lib/documentChecklists';
 import { Icon } from '@/components/shared/Icon';
-import type { SIPFund } from '@/types';
-
-const riskTone = { low: 'success', medium: 'warning', high: 'danger' } as const;
 
 export default function SIPPage() {
   const { language } = useLanguageStore();
   const t = getTranslation(language);
-  const { addItem, items } = useCompareStore();
   const openLead = useLeadFormStore((s) => s.open);
-  const { data: funds, loading, source, updatedAt } = useRemoteData<SIPFund>('/api/sip', sipFunds);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -52,69 +41,13 @@ export default function SIPPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <div className="mb-4 flex justify-end">
-            <DataSourceBadge source={source} updatedAt={updatedAt} />
-          </div>
-          {loading ? (
-            <TableSkeleton cols={6} />
-          ) : (
-          <div className="overflow-x-auto glass-card p-0">
-            <table className="w-full min-w-[620px] text-sm">
-              <thead>
-                <tr className="border-b border-slate-800 text-left text-slate-400">
-                  <th className="p-3 font-medium">{t('sip.col_fund')}</th>
-                  <th className="p-3 font-medium">{t('sip.col_category')}</th>
-                  <th className="p-3 font-medium">{t('sip.col_3y')}</th>
-                  <th className="p-3 font-medium">{t('sip.col_5y')}</th>
-                  <th className="p-3 font-medium">{t('sip.col_risk')}</th>
-                  <th className="p-3" />
-                </tr>
-              </thead>
-              <tbody>
-                {funds.map((fund) => {
-                  const inCompare = items.some((i) => i.id === fund.id);
-                  return (
-                    <tr key={fund.id} className="border-b border-slate-800">
-                      <td className="p-3 font-deva text-slate-200">{fund.fundName}</td>
-                      <td className="p-3 text-slate-400">{fund.category}</td>
-                      <td className="p-3 font-bold text-bk-success">{fund.return3y}%</td>
-                      <td className="p-3 font-bold text-bk-gold">{fund.return5y}%</td>
-                      <td className="p-3">
-                        <BadgeChip tone={riskTone[fund.risk]}>{fund.risk}</BadgeChip>
-                      </td>
-                      <td className="p-3 text-right">
-                        <button
-                          disabled={inCompare}
-                          onClick={() =>
-                            addItem('SIP', {
-                              id: fund.id,
-                              name: fund.fundName,
-                              data: [
-                                fund.fundName,
-                                fund.category,
-                                `${fund.return3y}%`,
-                                `${fund.return5y}%`,
-                                fund.risk,
-                              ],
-                            })
-                          }
-                          className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-800 px-3 py-1 text-xs text-slate-400 transition-colors hover:border-bk-gold/40 hover:text-bk-gold disabled:opacity-40 font-deva"
-                        >
-                          {inCompare ? <Icon name="tick" className="h-3.5 w-3.5" /> : t('btn.compare')}
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          )}
-        </div>
+      <div className="mx-auto max-w-3xl space-y-6">
+        {/* No fund list here: fund returns need a named source, a date and a benchmark. */}
+        <p className="glass-card flex items-start gap-2.5 p-5 text-sm leading-relaxed text-slate-300 font-deva">
+          <Icon name="info" className="mt-0.5 h-5 w-5 shrink-0 text-bk-gold" /> {t('sip.no_returns')}
+        </p>
 
-        <div className="lg:col-span-1">
+        <div>
           <SIPCalculator />
           <CalculatorDisclaimer />
         </div>

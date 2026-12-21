@@ -4,11 +4,15 @@ import { getDistricts } from '@/lib/locations';
 import { getAllPosts } from '@/lib/blogPosts';
 
 // Static routes plus the per-loan and guide content pages. District landing
-// pages are appended live from the DB when available.
+// pages are appended live from the DB when available. A new page goes here, or in
+// the left-out list of lib/sitemap.test.ts with the reason.
 const STATIC_ROUTES = [
   '',
   '/fds',
   '/loans',
+  '/loans/women',
+  '/education-loan',
+  '/education-loan/personal-loan-for-education',
   '/sip',
   '/insurance',
   '/gadget-emi',
@@ -18,6 +22,7 @@ const STATIC_ROUTES = [
   '/calculators',
   '/rates',
   '/credit-score',
+  '/health-check',
   '/cards',
   '/directory',
   '/locator',
